@@ -13,6 +13,12 @@ import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import javax.persistence.Table;
+import javax.validation.constraints.DecimalMax;
+import javax.validation.constraints.DecimalMin;
+import javax.validation.constraints.NotNull;
+import javax.validation.constraints.Size;
+
+import org.hibernate.validator.constraints.NotBlank;
 
 @Entity
 @Table(name = "cerveja")
@@ -22,20 +28,18 @@ public class Cerveja {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long codigo;
 	
+	@NotBlank(message = "SKU é obrigatório")
 	private String sku;
 	
+	@NotBlank(message = "Nome é obrigatório")
 	private String nome;
 	
+	@Size(min = 1, max = 50, message="O tamanho da descrição deve estar entre 1 e 50 caracteres")
 	private String descricao;
 	
-	public String getDescricao() {
-		return descricao;
-	}
-
-	public void setDescricao(String descricao) {
-		this.descricao = descricao;
-	}
-
+	@NotNull(message = "Valor é obrigatório")
+	@DecimalMin(value = "0.50", message = "O valor da cerveja deve ser maior que R%0,50")
+	@DecimalMax(value = "999999.99", message = "O valor da cerveja não pode ser maior que R$999.999,99")
 	private BigDecimal valor;
 	
 	@Column(name="teor_alcoolico")
@@ -43,6 +47,8 @@ public class Cerveja {
 	
 	private BigDecimal comissao;
 	
+	@NotNull(message = "Estoque é obrigatório")
+	@DecimalMax(value = "999999.99", message = "A quantidade em estoque não pode ser maior que R$999.999,99")
 	@Column(name="quantidade_estoque")
 	private Integer quantidadeEstoque;
 	
@@ -79,6 +85,15 @@ public class Cerveja {
 	public void setNome(String nome) {
 		this.nome = nome;
 	}
+	
+	public String getDescricao() {
+		return descricao;
+	}
+
+	public void setDescricao(String descricao) {
+		this.descricao = descricao;
+	}
+
 
 	public BigDecimal getValor() {
 		return valor;
